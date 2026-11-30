@@ -50,6 +50,7 @@
     "format:check": "prettier --ignore-path quality.ignore --check .",
     "lint": "eslint . --max-warnings 0",
     "check:staged": "node dist/src/check-paths.js && lint-staged --config dist/src/lint-staged.js --hide-unstaged",
+    "pretest": "npm run build",
     "test": "node --test dist/tests/*.test.js",
     "check:guardrails": "buildproveship-guardrails",
     "check": "npm run build && npm run format:check && npm run lint && npm test && npm run check:guardrails",

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { importedEvidenceMeaning } from '../src/imported-evidence-meaning.js';
 import { scannerIds } from '../src/scan-report.js';
 
 const sha = 'a'.repeat(40);
@@ -136,8 +137,7 @@ await test('CLI help explains import limits without reading stdin', () => {
     input: 'UTF-8 JSON on stdin only, at most 262144 bytes',
     declaredCommit: 'Exactly 40 lowercase hexadecimal characters',
     provenance: 'imported-unverified',
-    meaning:
-      'Parsed or complete imported evidence is not a passing quality gate or proof of scanner execution.',
+    meaning: importedEvidenceMeaning,
     exitCodes: {
       '0': 'Parsed import or complete aggregate',
       '1': 'Incomplete aggregate',

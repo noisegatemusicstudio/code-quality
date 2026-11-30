@@ -1,5 +1,8 @@
 import { immutableMetadata } from './scan-metadata.js';
 
+const officialAssetSha256Source =
+  'sha256 computed from the official release asset on 2026-11-12 (upstream publishes no checksum file for it)';
+
 /** Single source of truth for every pinned engine: version and binary SHA-256. */
 export const externalPins = immutableMetadata({
   gitleaks: {
@@ -268,16 +271,14 @@ export const releaseAssets = immutableMetadata({
     assetSha256: detektPin.sha256,
     member: null,
     binarySha256: detektPin.sha256,
-    source:
-      'sha256 computed from the official release asset on 2026-11-12 (upstream publishes no checksum file for it)',
+    source: officialAssetSha256Source,
   },
   ktlint: {
     url: 'https://github.com/pinterest/ktlint/releases/download/1.8.0/ktlint',
     assetSha256: ktlintPin.sha256,
     member: null,
     binarySha256: ktlintPin.sha256,
-    source:
-      'sha256 computed from the official release asset on 2026-11-12 (upstream publishes no checksum file for it)',
+    source: officialAssetSha256Source,
   },
   swiftlint: {
     url: 'https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_amd64.zip',
@@ -285,8 +286,7 @@ export const releaseAssets = immutableMetadata({
       'caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d',
     member: 'swiftlint-static',
     binarySha256: swiftlintPin.sha256,
-    source:
-      'sha256 computed from the official release asset on 2026-11-12 (upstream publishes no checksum file for it)',
+    source: officialAssetSha256Source,
   },
   shellcheck: {
     url: 'https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz',

@@ -29,11 +29,19 @@ This is the owner's standing rule for every project. A project's own rules may a
 - **Approval is the owner's.** Silence, a green build, a merged pull request or an agent's own review is not approval. When a design is ready for review, say where it is and what is waiting for approval.
 - **No approved design, no implementation.** If asked to implement something that has no approved design, add the design to the library first, mark it for review, and report that implementation is waiting on approval. Fixing a bug that does not change a design is not covered.
 
+## Design and product rules (all agents)
+
+Load `skills/buildproveship-rules/SKILL.md` at the start of any design, product or feature work: its owner rules always,
+its design rules for any screen or copy, and the file for the product you work on. When the owner decides something,
+update that file in pamirascent/code-governance in the same piece of work as the Jira comment, and put a `Rules:` line
+in the commit (the shared `commit-msg` hook checks it). This applies to every agent: Claude, Codex and ChatGPT,
+Copilot, local models and the product's Bedrock agents.
+
 ## Code quality (all changes)
 
 Follow `skills/buildproveship-code-quality/SKILL.md` before writing code and before saying a change is done: no legacy
 or compatibility code without a named consumer; search npm, the SDK, the framework or the CLI before writing a
-helper; import shared code from `@releaseready/test-management`, TDM `dev-fixtures`, `@releaseready/config`,
+helper; import shared code from `@releaseready/test-management`, TDM `dev-fixtures`, `@pamirascent/code-governance`,
 `@releaseready/ui-web` or `@releaseready/tokens`, never copy it; depend on published `^` versions only; never weaken
 a lint rule, test or guard to go green, and give every disable comment a reason; READMEs describe today's code.
 The check commands are `npm run check` and `npm run check:guardrails`; `ci.yml` enforces the guardrails on every PR.

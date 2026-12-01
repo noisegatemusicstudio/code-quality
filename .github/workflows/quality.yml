@@ -12,7 +12,7 @@ on:
 
 permissions:
   contents: read
-  packages: read # private @buildproveship/config devDependency of the scanner tooling
+  packages: read # private @pamirascent/code-governance devDependency of the scanner tooling
 
 jobs:
   quality:

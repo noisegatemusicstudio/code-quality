@@ -49,7 +49,7 @@ const registryEnvironment = Object.fromEntries(
   }),
 );
 
-// The fixture clone installs the private @releaseready/config devDependency, which needs a GitHub Packages token.
+// The fixture clone installs the private @pamirascent/code-governance devDependency, which needs a GitHub Packages token.
 // Pass only that one credential, as npm's per-registry auth variable, never the user's npm configuration.
 const packagesToken = process.env.NODE_AUTH_TOKEN;
 if (packagesToken) {

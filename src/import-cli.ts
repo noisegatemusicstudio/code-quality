@@ -1,6 +1,7 @@
 import { aggregateScanReport } from './scan-report.js';
 import { parseEslintFindings, parseEslintJson } from './eslint-import.js';
 import { parseCoverageSummary } from './coverage-import.js';
+import { importedEvidenceMeaning } from './imported-evidence-meaning.js';
 
 // Usage: node dist/src/import-cli.js aggregate|eslint|coverage <declared-commit>
 // Input is only stdin. No scanners, repository configuration or files are read.
@@ -104,8 +105,7 @@ async function main(): Promise<void> {
         input: 'UTF-8 JSON on stdin only, at most 262144 bytes',
         declaredCommit: 'Exactly 40 lowercase hexadecimal characters',
         provenance: 'imported-unverified',
-        meaning:
-          'Parsed or complete imported evidence is not a passing quality gate or proof of scanner execution.',
+        meaning: importedEvidenceMeaning,
         exitCodes: {
           '0': 'Parsed import or complete aggregate',
           '1': 'Incomplete aggregate',
